@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 160px);
+        }
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                gap: 48px;
+                align-items: center;
+            }
+        }
+        .content {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeIn 0.5s forwards;
+        }
+        .image-container {
+            flex: 1;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: scaleIn 0.5s 0.2s forwards;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4ade80, #16a34a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        p {
+            font-size: 1.125rem;
+            color: #666;
+            max-width: 32rem;
+            margin-bottom: 32px;
+        }
+        .buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(to right, #16a34a, #15803d);
+            box-shadow: 0 4px 6px rgba(74, 222, 128, 0.2);
+        }
+        .btn-secondary {
+            border: 2px solid #22c55e;
+            color: #166534;
+        }
+        .btn-secondary:hover {
+            background-color: #f0fdf4;
+        }
+        .user-stats {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .avatars {
+            display: flex;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-left: -8px;
+        }
+        .avatar:first-child {
+            margin-left: 0;
+        }
+        .stats-text {
+            font-size: 0.875rem;
+            color: #666;
+        }
+        .stats-text strong {
+            color: #166534;
+            font-weight: 700;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-top: 4px;
+        }
+        .star {
+            width: 16px;
+            height: 16px;
+            color: #f59e0b;
+        }
+        .main-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .stats-card {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+        .stats-card-content {
+            display: flex;
+            align-items: center;
+        }
+        .stats-icon {
+            padding: 12px;
+            background-color: #dcfce7;
+            border-radius: 8px;
+            margin-right: 12px;
+        }
+        .stats-icon svg {
+            width: 24px;
+            height: 24px;
+            color: #16a34a;
+        }
+        .stats-value {
+            font-weight: 700;
+            color: #333;
+        }
+        .stats-label {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1>
+                Your Personal <br>
+                <span class="gradient-text">Fitness Tracker</span>
+            </h1>
+            <p>
+                Track your workouts, meals, and progress all in one place. Stay fit, stay healthy!
+                Achieve your fitness goals with our comprehensive tracking tools and personalized insights.
+            </p>
+            <div class="buttons">
+                <a href="/register" class="btn-primary" aria-label="Get Started with Fitness Tracker">Get Started</a>
+                <a href="/dashboard" class="btn-secondary" aria-label="View Dashboard">View Dashboard</a>
+            </div>
+            <div class="user-stats">
+                <div class="avatars">
+                    <img src="/images/avatars/man-1.jpg" alt="User avatar 1" class="avatar" loading="lazy">
+                    <img src="/images/avatars/woman-2.jpg" alt="User avatar 2" class="avatar" loading="lazy">
+                    <img src="/images/avatars/man-3.jpg" alt="User avatar 3" class="avatar" loading="lazy">
+                </div>
+                <div class="stats-text">
+                    <p>Join <strong>1,000+</strong> active users</p>
+                    <div class="rating" aria-label="5 star rating from 200+ reviews">
+                        <svg class="star" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="star" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="star" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="star" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="star" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span>5.0 (200+ reviews)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/images/fitness-main.jpg" alt="Person tracking fitness progress on a smartphone" class="main-image" loading="eager">
+            <div class="stats-card">
+                <div class="stats-card-content">
+                    <div class="stats-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="stats-value">+85% efficiency</p>
+                        <p class="stats-label">reported by our users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
